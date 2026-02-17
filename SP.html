@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Chelloo 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  text-align:center;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ff5fa2,#ff99cc,#ffc1e3);
+  background-size:400% 400%;
+  animation:gradientBG 8s ease infinite;
+  color:white;
+}
+
+@keyframes gradientBG {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+/* PASSWORD SCREEN */
+#passwordScreen {
+  position:fixed;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+input {
+  padding:12px;
+  border-radius:25px;
+  border:none;
+  margin-top:15px;
+  text-align:center;
+  outline:none;
+}
+
+button {
+  padding:10px 25px;
+  border:none;
+  border-radius:25px;
+  margin-top:15px;
+  cursor:pointer;
+  background:white;
+  color:#ff4e88;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+button:hover {
+  transform:scale(1.1);
+}
+
+/* HEART BEAT */
+.big-heart {
+  position:absolute;
+  font-size:180px;
+  opacity:0.08;
+  animation:beat 1.2s infinite;
+}
+
+@keyframes beat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.15); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* MAIN CONTENT */
+#mainContent {
+  display:none;
+  height:100vh;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+h1 {
+  z-index:1;
+  font-size:32px;
+}
+
+/* Gift Box */
+.gift-box {
+  width:120px;
+  height:120px;
+  background:#ff2e63;
+  margin-top:30px;
+  border-radius:15px;
+  cursor:pointer;
+  position:relative;
+  box-shadow:0 0 35px rgba(255,255,255,0.7);
+  transition:0.3s;
+}
+
+.gift-box:hover {
+  transform:scale(1.1);
+}
+
+.ribbon {
+  width:25px;
+  height:120px;
+  background:white;
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.ribbon-horizontal {
+  width:120px;
+  height:25px;
+  background:white;
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+.message {
+  display:none;
+  margin-top:30px;
+  font-size:24px;
+  font-weight:bold;
+  animation:fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* Loading */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.loader {
+  margin-top:20px;
+  border:5px solid white;
+  border-top:5px solid #ff2e63;
+  border-radius:50%;
+  width:40px;
+  height:40px;
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform:rotate(0deg); }
+  100% { transform:rotate(360deg); }
+}
+
+/* Floating SP */
+.sp {
+  position:absolute;
+  font-weight:bold;
+  opacity:0.3;
+  animation:float 8s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="passwordScreen">
+  <h2>Enter Your Nickname 💕</h2>
+  <input type="password" id="passwordInput" placeholder="Type here">
+  <button onclick="checkPassword()">Open My Surprise</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+  <div class="big-heart">💖</div>
+
+  <h1>Shyam Prathiii 💞</h1>
+
+  <div class="gift-box" onclick="openGift()">
+    <div class="ribbon"></div>
+    <div class="ribbon-horizontal"></div>
+  </div>
+
+  <div class="message" id="birthdayMessage">
+    💖 Happy Birthday Chelloo 💖 <br><br>
+    I love you Kuttyma forever ♾️
+  </div>
+</div>
+
+<script>
+
+function checkPassword() {
+  var entered = document.getElementById("passwordInput").value;
+
+  if (entered === "Mrs_shyamprathii@SP") {
+
+    document.getElementById("passwordScreen").innerHTML = `
+      <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;">
+        <h1 style="font-size:30px;animation:pulse 1.2s infinite;">💍 Mrs Shyam Prathiii Loading…</h1>
+        <div class="loader"></div>
+      </div>
+    `;
+
+    setTimeout(function(){
+      document.getElementById("passwordScreen").style.display="none";
+      document.getElementById("mainContent").style.display="flex";
+    }, 3000);
+
+  } else {
+    alert("Wrong nickname kutty 😜");
+  }
+}
+
+function openGift() {
+  document.getElementById("birthdayMessage").style.display="block";
+}
+
+/* Floating SP generator */
+function createSP() {
+  const sp = document.createElement("div");
+  sp.classList.add("sp");
+  sp.innerHTML = "SP";
+  sp.style.left = Math.random()*100+"vw";
+  sp.style.fontSize = (Math.random()*20+12)+"px";
+  document.body.appendChild(sp);
+  setTimeout(()=>{sp.remove();},8000);
+}
+setInterval(createSP,600);
+
+</script>
+
+</body>
+</html>
